@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Marks Sorting & Filtering</title>
+</head>
+<body>
+
+  <h2>Student Marks List</h2>
+
+  <button onclick="showSorted()">Show Sorted (High → Low)</button>
+  <button onclick="showFiltered()">Show Students Above 70</button>
+
+  <h3>Output:</h3>
+  <pre id="output"></pre>
+
+  <script>
+   
+    const students = [
+      { name: "Alex", marks: 85 },
+      { name: "Sam", marks: 45 },
+      { name: "Riya", marks: 92 },
+      { name: "John", marks: 60 },
+      { name: "Emma", marks: 75 }
+    ];
+
+    function showSorted() {
+      const sorted = [...students].sort((a, b) => b.marks - a.marks);
+      document.getElementById("output").textContent = JSON.stringify(sorted, null, 2);
+    }
+
+    function showFiltered() {
+      const filtered = students.filter(student => student.marks > 70);
+      document.getElementById("output").textContent = JSON.stringify(filtered, null, 2);
+    }
+  </script>
+
+</body>
+</html>
